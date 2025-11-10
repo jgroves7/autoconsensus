@@ -1,0 +1,17 @@
+[project]
+name = "autoconsensus-backend"
+version = "0.1.0"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]",
+  "sqlalchemy>=2.0",
+  "psycopg[binary]>=3.2",
+  "pydantic>=2",
+  "requests>=2.32",
+  "beautifulsoup4>=4.12"
+]
+
+[tool.uvicorn]
+host = "0.0.0.0"
+port = 8000
+

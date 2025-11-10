@@ -1,0 +1,26 @@
+# Root
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/
+dist/
+build/
+coverage/
+
+# Python (backend)
+backend/.venv/
+backend/.mypy_cache/
+backend/.pytest_cache/
+backend/**/*.pyc
+backend/**/__pycache__/
+
+# Node (frontend)
+frontend/node_modules/
+frontend/.next/
+frontend/.turbo/
+frontend/.vercel/
+frontend/npm-debug.log*
+frontend/yarn.lock
+frontend/pnpm-lock.yaml
+

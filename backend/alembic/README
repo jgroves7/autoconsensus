@@ -1,0 +1,7 @@
+Alembic migrations for AutoConsensus backend.
+
+Typical usage:
+  set DATABASE_URL=postgresql+psycopg://user:pass@localhost:5432/db
+  alembic revision --autogenerate -m "describe changes"
+  alembic upgrade head
+

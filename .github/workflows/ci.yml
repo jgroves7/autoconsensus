@@ -29,6 +29,9 @@ jobs:
           assert compileall.compile_dir('backend/app', force=True)
           print('Backend import and compile OK')
           PY
+      - name: Run backend tests
+        working-directory: backend
+        run: pytest -q
 
   frontend:
     name: Frontend (Next.js) build
@@ -48,4 +51,3 @@ jobs:
         env:
           NEXT_PUBLIC_API_BASE: http://localhost:8000
         run: npm run build
-

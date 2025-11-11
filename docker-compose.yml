@@ -17,16 +17,21 @@ services:
       DATABASE_URL: postgresql+psycopg://$POSTGRES_USER:$POSTGRES_PASSWORD@db:5432/$POSTGRES_DB
       UVICORN_HOST: 0.0.0.0
       UVICORN_PORT: 8000
+      # Optional Stripe config for paid reports
+      # STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+      # STRIPE_PRICE_ID: ${STRIPE_PRICE_ID}
+      # CHECKOUT_SUCCESS_URL: ${CHECKOUT_SUCCESS_URL}
+      # CHECKOUT_CANCEL_URL: ${CHECKOUT_CANCEL_URL}
     depends_on: [db]
     ports: ["8000:8000"]
 
   frontend:
     build: ./frontend
     environment:
+      API_PROXY_TARGET: http://backend:8000
       NEXT_PUBLIC_API_BASE: http://localhost:8000
     depends_on: [backend]
     ports: ["3000:3000"]
 
 volumes:
   pgdata:
-

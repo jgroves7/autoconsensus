@@ -1,8 +1,7 @@
 async function getData(id: string) {
-  const API = process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:8000';
   const [vRes, rRes] = await Promise.all([
-    fetch(`${API}/vehicles/${id}`, { cache: 'no-store' }),
-    fetch(`${API}/vehicles/${id}/reviews`, { cache: 'no-store' })
+    fetch(`/api/vehicles/${id}`, { cache: 'no-store' }),
+    fetch(`/api/vehicles/${id}/reviews`, { cache: 'no-store' })
   ]);
   return { vehicle: await vRes.json(), reviews: await rRes.json() };
 }
@@ -25,4 +24,3 @@ export default async function VehiclePage({ params }: { params: { id: string }})
     </div>
   );
 }
-

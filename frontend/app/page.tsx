@@ -3,15 +3,13 @@ import { useState, useEffect } from 'react';
 import SearchBar from './components/SearchBar';
 import VehicleCard from './components/VehicleCard';
 
-const API = process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:8000';
-
 export default function Home() {
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
 
   async function doSearch(q = '') {
     setLoading(true);
-    const res = await fetch(`${API}/vehicles?q=${encodeURIComponent(q)}`);
+    const res = await fetch(`/api/vehicles?q=${encodeURIComponent(q)}`);
     setItems(await res.json());
     setLoading(false);
   }
@@ -30,4 +28,3 @@ export default function Home() {
     </div>
   );
 }
-

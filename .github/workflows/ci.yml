@@ -7,4 +7,4 @@ on:
 
 jobs:
   ci:
-    uses: jgroves7/my-ci-hub/.github/workflows/python-ci.yml@<bedf92cd35e3b11f5f495798709211465ee0acb7> # v1.0.0
+    uses: jgroves7/my-ci-hub/.github/workflows/python-ci.yml@bedf92cd35e3b11f5f495798709211465ee0acb7 # v1.0.0

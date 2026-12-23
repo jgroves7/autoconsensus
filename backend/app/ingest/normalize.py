@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
-from .base import RawReview
+
 from .. import models
+from .base import RawReview
 
 
 def upsert_vehicle(db: Session, year: int, make: str, model: str):

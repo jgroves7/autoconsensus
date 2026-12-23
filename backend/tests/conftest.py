@@ -1,19 +1,26 @@
 import os
+
 os.environ.setdefault("AUTO_CREATE_TABLES", "0")
 
-from typing import Generator
+from collections.abc import Generator
+
 import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
 
-from app.models import Base
-from app.main import app
 from app.deps import DB
+from app.main import app
+from app.models import Base
 
 
 @pytest.fixture(scope="session")
 def engine():
-    eng = create_engine("sqlite:///:memory:", connect_args={"check_same_thread": False})
+    eng = create_engine(
+        "sqlite:///:memory:",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
     Base.metadata.create_all(bind=eng)
     return eng
 

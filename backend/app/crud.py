@@ -1,6 +1,8 @@
-from sqlalchemy.orm import Session
 from sqlalchemy import select
+from sqlalchemy.orm import Session
+
 from . import models
+
 
 def get_vehicle(db: Session, vehicle_id: int):
     return db.get(models.Vehicle, vehicle_id)

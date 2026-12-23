@@ -1,5 +1,16 @@
-from sqlalchemy.orm import declarative_base, relationship, Mapped, mapped_column
-from sqlalchemy import Integer, BigInteger, String, Text, Date, JSON, Numeric, ForeignKey
+from datetime import date
+
+from sqlalchemy import (
+    JSON,
+    BigInteger,
+    Date,
+    ForeignKey,
+    Integer,
+    Numeric,
+    String,
+    Text,
+)
+from sqlalchemy.orm import Mapped, declarative_base, mapped_column, relationship
 
 Base = declarative_base()
 
@@ -32,7 +43,7 @@ class Review(Base):
     cons: Mapped[dict | None] = mapped_column(JSON)
     issues: Mapped[dict | None] = mapped_column(JSON)
     sentiments: Mapped[dict | None] = mapped_column(JSON)
-    review_date: Mapped[Date | None]
+    review_date: Mapped[date | None] = mapped_column(Date, nullable=True)
 
     vehicle = relationship("Vehicle", back_populates="reviews")
 

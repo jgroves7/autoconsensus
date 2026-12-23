@@ -1,8 +1,9 @@
 import os
 import sys
 from logging.config import fileConfig
-from sqlalchemy import engine_from_config, pool
+
 from alembic import context
+from sqlalchemy import engine_from_config, pool
 
 # Add backend root to PYTHONPATH to import app.models
 this_dir = os.path.dirname(__file__)
@@ -10,7 +11,7 @@ backend_root = os.path.abspath(os.path.join(this_dir, os.pardir))
 if backend_root not in sys.path:
     sys.path.append(backend_root)
 
-from app.models import Base  # noqa: E402
+from app.models import Base
 
 # Alembic Config object
 config = context.config

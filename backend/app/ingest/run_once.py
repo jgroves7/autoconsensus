@@ -1,7 +1,8 @@
 from sqlalchemy.orm import Session
+
 from ..db import SessionLocal
 from .carcomplaints import CarComplaintsIngestor
-from .normalize import upsert_vehicle, persist_review
+from .normalize import persist_review, upsert_vehicle
 
 if __name__ == "__main__":
     db: Session = SessionLocal()

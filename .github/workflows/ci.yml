@@ -7,4 +7,9 @@ on:
 
 jobs:
   ci:
-    uses: jgroves7/my-ci-hub/.github/workflows/python-ci.yaml@bedf92cd35e3b11f5f495798709211465ee0acb7 # v1.0.0
+    uses: jgroves7/my-ci-hub/.github/workflows/python-ci.yml@775b4b63f3d422eeaec71ee09dcc67376d8e03f6 # v1.2.0
+
+  security:
+    uses: jgroves7/my-ci-hub/.github/workflows/security.yml@775b4b63f3d422eeaec71ee09dcc67376d8e03f6 # v1.2.0
+    with:
+      requirements-file: backend/requirements.txt
